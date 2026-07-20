@@ -1,16 +1,18 @@
 window.onload = function () {
-  let cookies = document.cookie;
-  let cookieValue = cookies.split('=');
-  if (cookieValue[1] === 'null' || localStorage.getItem('Theme') === 'null') {
+  let themeCookie = document.cookie
+    .split('; ')
+    .find(row => row.startsWith('Theme='));
+  let cookieValue = themeCookie ? decodeURIComponent(themeCookie.split('=').slice(1).join('=')) : null;
+  if (cookieValue === 'null' || localStorage.getItem('Theme') === 'null') {
     document.getElementById('retro').setAttribute('disabled', 'false');
-  } else if (cookieValue[1] === 'Switch Ultra Theme' ||
+  } else if (cookieValue === 'Switch Ultra Theme' ||
       localStorage.getItem('Theme') === 'Switch Ultra Theme') {
     document.getElementById('button').innerText = "Switch Retro Theme";
     document.getElementById('retro').setAttribute('disabled', 'false');
 
-  } else if (cookieValue[1] === 'Switch Retro Theme' ||
+  } else if (cookieValue === 'Switch Retro Theme' ||
       localStorage.getItem('Theme') === 'Switch Retro Theme') {
-    if (cookieValue[1] === 'Switch Ultra Theme' ||
+    if (cookieValue === 'Switch Ultra Theme' ||
         localStorage.getItem('Theme') === 'Switch Ultra Theme') {
       document.getElementById('button').innerText = "Switch Retro Theme";
       document.getElementById('retro').setAttribute('disabled', 'false');
@@ -26,7 +28,7 @@ window.onload = function () {
       document.getElementById('retro').setAttribute('disabled', 'false');
       localStorage.setItem('Theme', select);
     }
-  } else if (cookieValue[1] === 'Switch Retro Theme' ||
+  } else if (cookieValue === 'Switch Retro Theme' ||
       localStorage.getItem('Theme') === 'Switch Retro Theme') {
     document.getElementById('button').innerText = "Switch Ultra Theme";
     document.getElementById('ultra').setAttribute('disabled', 'false');
